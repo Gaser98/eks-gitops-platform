@@ -1,0 +1,2 @@
+Before kill: desired_replicas=6, killing pods: incident-triage-75d897499d-7gcpp incident-triage-75d897499d-99z4n
+CHAOS_RECOVERY: killed_pods=2 kill_utc=2026-12-30T21:52:12Z recovered_utc=2026-12-30T21:52:24Z recovery_sec=12.02s final_ready=6/6

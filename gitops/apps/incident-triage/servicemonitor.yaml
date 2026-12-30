@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: incident-triage
+  namespace: incident-triage
+  labels:
+    app: incident-triage
+spec:
+  selector:
+    matchLabels:
+      app: incident-triage
+  namespaceSelector:
+    matchNames:
+      - incident-triage
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

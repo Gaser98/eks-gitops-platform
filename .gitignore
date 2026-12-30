@@ -1,0 +1,23 @@
+# Terraform state and providers
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+terraform/tfplan
+terraform/.terraform.lock.hcl
+
+# Kubeconfig and environment files
+.kubeconfig
+*kubeconfig*
+.env
+.env.*
+*.local.yaml
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Local runtime artifacts
+*.log

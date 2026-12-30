@@ -1,0 +1,79 @@
+=== Prometheus Active Targets (incident-triage) ===
+[
+  {
+    "job": "incident-triage",
+    "pod": "incident-triage-75d897499d-r8vnm",
+    "health": "up",
+    "lastScrapeDuration": 0.003722244
+  },
+  {
+    "job": "incident-triage",
+    "pod": "incident-triage-75d897499d-wnz2j",
+    "health": "up",
+    "lastScrapeDuration": 0.010367156
+  },
+  {
+    "job": "incident-triage",
+    "pod": "incident-triage-75d897499d-s9gg9",
+    "health": "up",
+    "lastScrapeDuration": 0.004542248
+  },
+  {
+    "job": "incident-triage",
+    "pod": "incident-triage-75d897499d-9tftk",
+    "health": "up",
+    "lastScrapeDuration": 0.049550746
+  },
+  {
+    "job": "incident-triage",
+    "pod": "incident-triage-75d897499d-cx6xl",
+    "health": "up",
+    "lastScrapeDuration": 0.004249157
+  },
+  {
+    "job": "incident-triage",
+    "pod": "incident-triage-75d897499d-ncd67",
+    "health": "up",
+    "lastScrapeDuration": 0.005632482
+  }
+]
+=== Total Requests by Endpoint & Severity ===
+[
+  {
+    "metric": {
+      "endpoint": "http",
+      "severity": "P2",
+      "status": "200"
+    },
+    "value": [
+      1798667580.848,
+      "22342"
+    ]
+  },
+  {
+    "metric": {
+      "endpoint": "http",
+      "severity": "P4",
+      "status": "200"
+    },
+    "value": [
+      1798667580.848,
+      "22277"
+    ]
+  },
+  {
+    "metric": {
+      "endpoint": "http",
+      "severity": "P1",
+      "status": "200"
+    },
+    "value": [
+      1798667580.848,
+      "21924"
+    ]
+  }
+]
+=== Bedrock Tokens Consumed ===
+[]
+=== PromQL p95 Classify Latency (10m) ===
+[]

@@ -1,0 +1,83 @@
+--- /readyz ---
+{
+  "status": "ready",
+  "pod": "incident-triage-745b47445-4nw5n",
+  "version": "1.0.0",
+  "bedrock_enabled": true,
+  "bedrock_model": "amazon.nova-micro-v1:0"
+}
+--- Bedrock #1: SIP/Voice ---
+{
+  "service": "sip-gateway",
+  "alert_name": "HighCallDropRate",
+  "severity": "P1",
+  "category": "telecom-voice",
+  "summary": "High call drop rate due to SIP 503 errors and RTP media timeouts.",
+  "probable_root_cause": "Service Unavailable on trunk carrier and media server timeouts are causing call drops.",
+  "recommended_actions": [
+    "Check trunk-carrier-01 for service availability issues.",
+    "Investigate media-server-04 for RTP media timeouts.",
+    "Monitor call drop rates and session terminations."
+  ],
+  "escalate_to": "network-team",
+  "fingerprint": "265fbe6de3ae1809",
+  "source": "amazon-bedrock",
+  "model_id": "amazon.nova-micro-v1:0",
+  "bedrock_latency_ms": 884.96,
+  "tokens": {
+    "input": 151,
+    "output": 133
+  },
+  "pod_name": "incident-triage-745b47445-4nw5n",
+  "app_version": "1.0.0"
+}
+--- Bedrock #2: Database ---
+{
+  "service": "billing-api",
+  "alert_name": "PostgresPoolExhausted",
+  "severity": "P1",
+  "category": "database",
+  "summary": "The billing-api service is experiencing a Postgres connection pool exhaustion.",
+  "probable_root_cause": "The Postgres connection pool is being exhausted due to high connection usage.",
+  "recommended_actions": [
+    "Check active connections and identify long-running queries.",
+    "Scale up the database connection pool if possible.",
+    "Monitor and optimize database performance."
+  ],
+  "escalate_to": "db-team",
+  "fingerprint": "c8fd1615b52c2064",
+  "source": "amazon-bedrock",
+  "model_id": "amazon.nova-micro-v1:0",
+  "bedrock_latency_ms": 555.97,
+  "tokens": {
+    "input": 143,
+    "output": 113
+  },
+  "pod_name": "incident-triage-745b47445-4nw5n",
+  "app_version": "1.0.0"
+}
+--- Bedrock #3: Network ---
+{
+  "service": "edge-ingress",
+  "alert_name": "Upstream504Timeouts",
+  "severity": "P2",
+  "category": "network",
+  "summary": "Edge ingress service experiencing upstream 504 Gateway Timeouts.",
+  "probable_root_cause": "Connection timeouts to the upstream service.",
+  "recommended_actions": [
+    "Check upstream service health and availability.",
+    "Review network connectivity and latency to upstream.",
+    "Monitor and analyze logs for recurring patterns."
+  ],
+  "escalate_to": "network-team",
+  "fingerprint": "e49ca193dd2dffe3",
+  "source": "amazon-bedrock",
+  "model_id": "amazon.nova-micro-v1:0",
+  "bedrock_latency_ms": 594.8,
+  "tokens": {
+    "input": 137,
+    "output": 106
+  },
+  "pod_name": "incident-triage-745b47445-4nw5n",
+  "app_version": "1.0.0"
+}

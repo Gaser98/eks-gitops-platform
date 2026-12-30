@@ -1,0 +1,42 @@
+=== NODES (2-AZ SPREAD) ===
+NAME                          STATUS   ROLES    AGE   VERSION                ZONE         INSTANCE-TYPE
+ip-10-42-19-52.ec2.internal   Ready    <none>   31m   v1.34.13-eks-5a71a98   us-east-1b   t3.large
+ip-10-42-3-187.ec2.internal   Ready    <none>   31m   v1.34.13-eks-5a71a98   us-east-1a   t3.large
+
+=== ARGO CD APPLICATION ===
+NAME              SYNC STATUS   HEALTH STATUS   REVISION                                   PROJECT
+incident-triage   Synced        Healthy         5f60516c05fdb92b149cbef215f205f752972543   default
+
+=== INCIDENT-TRIAGE WORKLOADS ===
+NAME                                   READY   STATUS    RESTARTS   AGE
+pod/incident-triage-75d897499d-9tftk   1/1     Running   0          6m47s
+pod/incident-triage-75d897499d-cx6xl   1/1     Running   0          72s
+pod/incident-triage-75d897499d-ncd67   1/1     Running   0          6m32s
+pod/incident-triage-75d897499d-r8vnm   1/1     Running   0          72s
+pod/incident-triage-75d897499d-s9gg9   1/1     Running   0          11m
+pod/incident-triage-75d897499d-wnz2j   1/1     Running   0          6m32s
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/incident-triage   ClusterIP   172.20.214.123   <none>        8000/TCP   18m
+
+NAME                                                  REFERENCE                    TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/incident-triage   Deployment/incident-triage   cpu: 43%/50%   2         6         6          18m
+
+NAME                                         MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/incident-triage   1               N/A               5                     18m
+
+=== PLATFORM PODS (ARGOCD + MONITORING + METRICS-SERVER) ===
+NAME                                                READY   STATUS    RESTARTS   AGE
+argocd-application-controller-0                     1/1     Running   0          28m
+argocd-applicationset-controller-7d4db765fd-k5db8   1/1     Running   0          28m
+argocd-redis-67b8b5969d-2hjlk                       1/1     Running   0          28m
+argocd-repo-server-674b74454f-fzrsc                 1/1     Running   0          28m
+argocd-server-77cc79c9b4-tgn9t                      1/1     Running   0          28m
+
+NAME                                                        READY   STATUS    RESTARTS   AGE
+kube-prometheus-stack-grafana-6db6f77457-dnz96              3/3     Running   0          27m
+kube-prometheus-stack-kube-state-metrics-6446768464-zc9zg   1/1     Running   0          27m
+kube-prometheus-stack-operator-c778cf9cd-bt95h              1/1     Running   0          27m
+kube-prometheus-stack-prometheus-node-exporter-52b8m        1/1     Running   0          27m
+kube-prometheus-stack-prometheus-node-exporter-shwz5        1/1     Running   0          27m
+prometheus-kube-prometheus-stack-prometheus-0               2/2     Running   0          27m
