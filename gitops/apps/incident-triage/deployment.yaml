@@ -30,7 +30,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: incident-triage
-          image: incident-triage:1.0.0
+          image: incident-triage:4dc1ea52661de5a647e222dccd10b85e9aa81a3f
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
