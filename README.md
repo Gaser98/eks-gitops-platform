@@ -201,9 +201,29 @@ Committed an `APP_VERSION` bump (`1.0.0 → 1.0.1`, commit `091976fc`) and pushe
 ### F. Observability & CI Verification
 - **Prometheus `ServiceMonitor`**: All **6/6** `incident-triage` pods discovered automatically (`health: "up"`, 3.7–49.5 ms scrape duration), 66,543+ requests scraped across P1/P2/P4 severities ([`prometheus-scrape-snapshot.txt`](docs/evidence/prometheus-scrape-snapshot.txt)).
 - **Unit Tests**: 3/3 passed (`python -m unittest discover -s app/tests -v`).
-- **GitHub Actions CI**: `.github/workflows/ci-gitops.yml` validated locally with `actionlint` (0 errors); configured for GitHub OIDC (`secrets.AWS_ROLE_ARN`). Not yet executed on GitHub Actions until pushed.
+- **GitHub Actions CI**: `.github/workflows/ci-gitops.yml` validated locally with `actionlint` (0 errors); configured for GitHub OIDC (`secrets.AWS_ROLE_ARN`), and since executed live on GitHub Actions (see **CI/CD (verified on GitHub)**).
 
 ---
+
+## CI/CD (verified on GitHub)
+
+Verified on GitHub-hosted runners on 2026-12-31 (Cairo time, UTC+2) against the live `eks-gitops-platform` cluster. CI assumes the shared IAM role `gaser-portfolio-github-actions` through GitHub OIDC (`secrets.AWS_ROLE_ARN`); that role's EKS policy only allows ECR login and push/pull on `eks-gitops-platform/incident-triage`. The account ID is masked in the logs.
+
+Argo CD was switched from the temporary in-cluster git daemon to `https://github.com/Gaser98/eks-gitops-platform.git`. The committed manifests keep `<ACCOUNT_ID>` placeholders, so the live Argo CD Application injects the account-specific ECR registry and IRSA role ARN through `spec.source.kustomize` (images + a ServiceAccount patch) that exists only in the cluster.
+
+| Run | Conclusion | Duration | What it proved |
+|---|---|---|---|
+| [CI run for `ab94c0c`](https://github.com/Gaser98/eks-gitops-platform/actions/runs/52870524024) | success | 1m 02s | Unit tests, OIDC login, image pushed to ECR, GitOps tag bumped by `github-actions[bot]`. |
+| [CI run for `4dc1ea5`](https://github.com/Gaser98/eks-gitops-platform/actions/runs/52871202452) | success | 53s | Same flow after the tag fix below; Argo CD synced `dca7de2` from GitHub and rolled pods to image tag `4dc1ea5...`. |
+| [CI run for `3d60626`](https://github.com/Gaser98/eks-gitops-platform/actions/runs/52872004553) | success | 1m 16s | End-to-end timing run (below). |
+
+**End-to-end through GitHub** (push of `3d60626` to `main`):
+
+- Push at 02:38:01 Cairo; CI finished and pushed the bump commit `7e18335` at about 02:39:19 (+81 s).
+- Argo CD synced `7e18335` from GitHub and both pods ran `incident-triage:3d60626...` and were Ready at 02:40:03.
+- **Push to running: about 125 s**, with no manual sync. Most of that is the CI build plus Argo CD's default polling interval.
+
+**Fix found during verification:** Argo CD applies the Application's `kustomize.images` override with `kustomize edit set image`, which drops the `newTag` from `kustomization.yaml`, so the rendered image fell back to `incident-triage:1.0.0`. CI now writes the promoted tag into the base image in `deployment.yaml` as well as `newTag`, so the injected registry keeps the promoted tag.
 
 ## 7. Cost Breakdown (AWS `us-east-1` On-Demand)
 
@@ -223,8 +243,8 @@ Committed an `APP_VERSION` bump (`1.0.0 → 1.0.1`, commit `091976fc`) and pushe
 
 ## 8. Limitations & Next Steps
 
-1. **GitHub Actions live run**: `.github/workflows/ci-gitops.yml` was validated locally with `actionlint` and uses `secrets.AWS_ROLE_ARN` via OIDC, but has not yet executed on GitHub until the repo is pushed.
-2. **Pre-publish GitOps source**: Live Argo CD sync ran against an ephemeral in-cluster `git daemon` pod (`application-local-git.yaml`). Once published to `Gaser98/eks-gitops-platform`, switch to `gitops/argocd/application.yaml` and configure a GitHub webhook to drop detection latency from ~46s to <2s.
+1. **GitHub Actions live run**: done; see **CI/CD (verified on GitHub)**.
+2. **GitOps source**: Argo CD now syncs from `https://github.com/Gaser98/eks-gitops-platform.git`. A GitHub webhook to Argo CD would drop detection latency further.
 3. **Eliminating the 5 dropped requests during pod kill**: Adding a `lifecycle.preStop: sleep 5` hook to `deployment.yaml` lets kube-proxy remove endpoints before Uvicorn closes connections, driving pod-kill drops from 0.03% to 0.00%.
 4. **Prometheus label collision**: `ServiceMonitor` overwrote the app's `endpoint` metric label with the port name `http`. Setting `honorLabels: true` in `servicemonitor.yaml` preserves the application's route label.
 5. **Production hardening**: Enable 1 NAT Gateway per AZ, gp3 PVC persistence for Prometheus/Grafana, AWS Load Balancer Controller + ACM TLS Ingress, and Karpenter/Cluster Autoscaler for node-level autoscaling.
