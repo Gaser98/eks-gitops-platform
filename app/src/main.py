@@ -279,3 +279,5 @@ def triage(req: IncidentRequest):
         REQUEST_DURATION.labels(endpoint="/api/v1/triage").observe(time.perf_counter() - t0)
         REQUESTS_TOTAL.labels(endpoint="/api/v1/triage", status=status, severity=severity).inc()
         IN_FLIGHT.dec()
+
+# CI/CD verification marker: end-to-end GitOps timing run (2026-12-31T00:37:58Z)
