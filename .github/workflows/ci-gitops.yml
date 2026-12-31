@@ -80,9 +80,13 @@ jobs:
           IMAGE_TAG: ${{ steps.build-image.outputs.image_tag }}
         run: |
           sed -i "s|newTag: .*|newTag: ${IMAGE_TAG}|" "${MANIFEST_DIR}/kustomization.yaml"
+          # Keep the base image tag in deployment.yaml equal to newTag. The live Argo CD Application
+          # injects the account-specific ECR registry with "kustomize edit set image name=registry/repo",
+          # which drops newTag, so the rendered tag falls back to the base image tag.
+          sed -i -E "s|(image: incident-triage:).*|\1${IMAGE_TAG}|" "${MANIFEST_DIR}/deployment.yaml"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "${MANIFEST_DIR}/kustomization.yaml"
+          git add "${MANIFEST_DIR}/kustomization.yaml" "${MANIFEST_DIR}/deployment.yaml"
           if ! git diff --cached --quiet; then
             git commit -m "chore(gitops): bump incident-triage image to ${IMAGE_TAG:0:7} [skip ci]"
             git push origin main
