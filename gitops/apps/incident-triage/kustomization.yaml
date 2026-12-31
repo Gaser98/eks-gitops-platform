@@ -11,4 +11,4 @@ resources:
 images:
   - name: incident-triage
     newName: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/eks-gitops-platform/incident-triage
-    newTag: 1.0.0
+    newTag: ab94c0c5e56b8b3760248929a67c81f7d657a6af
